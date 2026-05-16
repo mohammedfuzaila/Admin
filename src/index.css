@@ -251,10 +251,11 @@ img { max-width: 100%; }
 }
 
 /* ─── Animations ────────────────────────────── */
-@keyframes dotPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-.dot-anim:nth-child(1) { animation: dotPulse 1.2s ease infinite 0s; }
-.dot-anim:nth-child(2) { animation: dotPulse 1.2s ease infinite 0.2s; }
-.dot-anim:nth-child(3) { animation: dotPulse 1.2s ease infinite 0.4s; }
+@keyframes dotPulse { 0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(92,98,241,0.4); } 50% { transform: scale(1.4); opacity: 0.5; box-shadow: 0 0 0 6px rgba(92,98,241,0); } }
+.active-dot { animation: dotPulse 2s infinite cubic-bezier(0.16, 1, 0.3, 1); }
+
+@keyframes slideUpFade { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+.stagger-item { animation: slideUpFade 0.5s ease forwards; opacity: 0; }
 
 @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .spin { animation: spin 1s linear infinite; }
@@ -262,27 +263,29 @@ img { max-width: 100%; }
 @keyframes pulse { 0% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.98); opacity: 0.7; } 100% { transform: scale(1); opacity: 1; } }
 .pulse { animation: pulse 1.5s ease-in-out infinite; }
 
-.hover-scale { transition: transform 0.2s ease; }
-.hover-scale:hover { transform: scale(1.1); }
+.hover-scale { transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+.hover-scale:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
 
 /* ─── Responsive Utilities ────────────────────── */
 .mobile-only { display: none !important; }
 .hide-mobile { display: block; }
 
-@media (max-width: 1024px) {
-  .admin-sidebar { transform: translateX(-100%); }
+@media (max-width: 1100px) {
+  .admin-sidebar { transform: translateX(-100%); width: 260px !important; }
   .admin-sidebar.open { transform: translateX(0); }
   .mobile-only { display: flex !important; }
   .hide-mobile { display: none !important; }
+  .admin-main { padding: 1.5rem 1rem !important; }
 }
 
-@media (min-width: 1025px) {
-  .admin-sidebar { transform: translateX(0) !important; position: sticky !important; }
-  .admin-main { margin-left: 0 !important; }
+@media (min-width: 1101px) {
+  .admin-sidebar { transform: translateX(0) !important; width: 280px !important; position: fixed !important; }
+  .admin-main { margin-left: 280px !important; padding: 2rem 3rem !important; }
 }
 
 @media (max-width: 768px) {
   .section { padding: 4rem 5%; }
   .dark-section { padding: 3rem 2rem; margin: 0 1rem; }
   .modal-content { padding: 1.5rem !important; width: 95% !important; margin: 0 1rem; }
+  .display { font-size: 2.5rem; }
 }
